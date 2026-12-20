@@ -100,4 +100,9 @@ def cancel():
     reservations.update_one({'_id':b['_id']},{'$set':{'status':'cancelled','cancelled_at':datetime.utcnow()}})
     return jsonify(ok=True,message='Your reservation has been cancelled successfully.',booking={'booking_code':b['booking_code'],'restaurant':b['restaurant'],'date':b['date'],'time':b['time'],'guests':b['guests']})
 
-if __name__=='__main__': app.run(host='127.0.0.1',port=5000,debug=True)
+if __name__=='__main__': 
+    app.run(
+        host='0.0.0.0',
+        port=int(os.environ.get('PORT',5000)),
+        debug=False
+    )
