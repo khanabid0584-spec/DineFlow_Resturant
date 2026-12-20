@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Contact | DineFlow Restaurant{% endblock %}
+{% block content %}
+<main class="inner-page">
+<section class="page-hero contact-hero"><p class="eyebrow light">WE'RE HERE TO HELP</p><h1>Let's talk <em>DineFlow.</em></h1><p>Questions about a booking, a special occasion, or your visit? Reach out to our team.</p></section>
+<section class="contact-layout section"><div class="contact-copy"><p class="eyebrow">CONTACT US</p><h2>We'd be happy to hear from you.</h2><p>For table reservations, event enquiries, feedback, or support with an existing booking, use the contact details below. You can also open our reservation assistant to book a table at any time.</p><div class="contact-cards">
+<article class="contact-card"><span class="contact-icon">☎</span><div><h3>Restaurant phone</h3><a href="tel:{{ restaurant.phone|replace(' ','') }}">{{ restaurant.phone }}</a><small>For general enquiries and reservations</small></div></article>
+<article class="contact-card"><span class="contact-icon">✉</span><div><h3>Email address</h3><a href="mailto:{{ restaurant.email }}">{{ restaurant.email }}</a><small>For questions and feedback</small></div></article>
+<article class="contact-card"><span class="contact-icon">☏</span><div><h3>Customer support</h3><a href="tel:{{ restaurant.support_phone|replace(' ','') }}">{{ restaurant.support_phone }}</a><small>For booking changes and assistance</small></div></article>
+<article class="contact-card"><span class="contact-icon">⌖</span><div><h3>Visit us</h3><p>{{ restaurant.address }}</p><small>{{ restaurant.location }}</small></div></article>
+<article class="contact-card"><span class="contact-icon">◷</span><div><h3>Opening hours</h3><p>{{ restaurant.hours }}</p><small>Hours may vary on holidays</small></div></article>
+</div><div class="contact-disclaimer"><strong>Before publishing:</strong> these are sample contact details. Replace them with your restaurant's real phone number, support number, email address, street address, and opening hours in your <code>.env</code> file.</div></div><aside class="contact-aside"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=85" alt="Warmly lit restaurant dining area"><div><p class="eyebrow light">YOUR TABLE IS WAITING</p><h2>Need a reservation?</h2><p>Our assistant can guide you through the booking details step by step.</p><button class="primary" onclick="openChat()">Reserve with Chatbot →</button></div></aside></section>
+</main>
+{% endblock %}

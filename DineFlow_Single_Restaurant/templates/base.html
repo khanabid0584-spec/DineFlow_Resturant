@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Discover delicious multi-cuisine dining at DineFlow Restaurant in Bengaluru. Explore our menu, photo gallery and reserve a table in seconds.">
+  <title>{% block title %}DineFlow Restaurant | Great Food, Memorable Moments{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav class="navbar"><a class="brand" href="{{ url_for('home') }}"><span class="brand-icon">🍴</span><span>Dine<span>Flow</span></span></a>
+  <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" onclick="toggleNavigation()">☰</button>
+  <div class="nav-links" id="siteNav">
+    <a class="{{ 'active' if request.endpoint == 'home' else '' }}" href="{{ url_for('home') }}">Home</a>
+    <a class="{{ 'active' if request.endpoint == 'about' else '' }}" href="{{ url_for('about') }}">About</a>
+    <a class="{{ 'active' if request.endpoint == 'menu' else '' }}" href="{{ url_for('menu') }}">Menu</a>
+    <a class="{{ 'active' if request.endpoint == 'gallery' else '' }}" href="{{ url_for('gallery') }}">Gallery</a>
+    <a class="{{ 'active' if request.endpoint == 'contact' else '' }}" href="{{ url_for('contact') }}">Contact</a>
+  </div>
+</nav>
+{% block content %}{% endblock %}
+<footer><a class="brand footer-brand" href="{{ url_for('home') }}">🍴 <span>Dine<span>Flow</span></span></a><p>Great food. Memorable moments.</p><p>📍 {{ restaurant.location }} &nbsp; · &nbsp; {{ restaurant.cuisine }}</p><small>© 2026 DineFlow Restaurant. Made with care.</small></footer>
+<div id="overlay" class="overlay"><div class="chat"><header><div><strong>🤖 DineFlow Assistant</strong><small>Online · DineFlow Restaurant</small></div><button onclick="closeChat()" aria-label="Close chat">×</button></header><div id="msgs" class="msgs"></div><div id="input" class="input"></div></div></div>
+<script src="{{ url_for('static', filename='chatbot.js') }}"></script>
+<script>function toggleNavigation(){const nav=document.getElementById('siteNav');const btn=document.querySelector('.nav-toggle');const open=nav.classList.toggle('mobile-open');btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?'Close navigation':'Open navigation');}document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>{document.getElementById('siteNav').classList.remove('mobile-open');const b=document.querySelector('.nav-toggle');b.setAttribute('aria-expanded','false');}));</script>
+{% block scripts %}{% endblock %}
+</body></html>

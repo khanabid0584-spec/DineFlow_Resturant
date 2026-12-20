@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Menu | DineFlow Restaurant{% endblock %}
+{% block content %}
+<main class="inner-page">
+<section class="page-hero menu-hero"><p class="eyebrow light">MADE FRESH, SERVED WITH LOVE</p><h1>Explore our <em>menu.</em></h1><p>{{ menu_count }} delicious choices — from small bites and Indian favourites to pizza, pasta, desserts and drinks.</p></section>
+<section class="menu-page section"><div class="menu-intro"><div><p class="eyebrow">THE DINEFLOW MENU</p><h2>Find your next favourite</h2><p>Prices are shown in Indian rupees (₹). Menu and prices are sample content and can be updated to match your restaurant.</p></div><input id="menuSearch" class="menu-search" type="search" placeholder="Search dishes..." aria-label="Search menu"></div>
+<div class="category-filters" id="categoryFilters"><button class="filter-btn active" data-category="All">All items</button>{% for category in categories %}<button class="filter-btn" data-category="{{ category }}">{{ category }}</button>{% endfor %}</div>
+<div class="menu-grid" id="menuGrid">{% for item in menu %}<article class="menu-item" data-category="{{ item.category }}" data-search="{{ (item.name ~ ' ' ~ item.description ~ ' ' ~ item.diet ~ ' ' ~ item.category)|lower }}"><div class="menu-item-top"><span class="diet-dot {{ 'nonveg' if item.diet == 'Non-Veg' else '' }}" title="{{ item.diet }}"></span><span class="menu-category">{{ item.category }}</span><strong>₹{{ item.price }}</strong></div><h3>{{ item.name }}</h3><p>{{ item.description }}</p><span class="diet-label">{{ item.diet }}</span></article>{% endfor %}</div><p id="noMenuResults" class="no-results" hidden>No dishes match your search. Try another name or category.</p>
+</section><section class="cta"><div><p class="eyebrow light">FOUND SOMETHING YOU LOVE?</p><h2>Make it a date.</h2><p>Book your table and enjoy DineFlow in person.</p></div><button class="primary" onclick="openChat()">Book a Table →</button></section>
+</main>
+{% endblock %}
+{% block scripts %}<script>
+(() => { const search = document.getElementById('menuSearch'); const buttons = [...document.querySelectorAll('.filter-btn')]; const cards = [...document.querySelectorAll('.menu-item')]; let category = 'All'; function update(){ const q = search.value.trim().toLowerCase(); let shown=0; cards.forEach(card => { const okCategory = category === 'All' || card.dataset.category === category; const okSearch = !q || card.dataset.search.includes(q); card.hidden = !(okCategory && okSearch); if(!card.hidden) shown++; }); document.getElementById('noMenuResults').hidden = shown !== 0; } buttons.forEach(btn => btn.addEventListener('click', () => { category=btn.dataset.category; buttons.forEach(b=>b.classList.toggle('active', b===btn)); update(); })); search.addEventListener('input', update); })();
+</script>{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Gallery | DineFlow Restaurant{% endblock %}
+{% block content %}
+<main class="inner-page">
+<section class="page-hero gallery-hero"><p class="eyebrow light">A TASTE OF THE EXPERIENCE</p><h1>Moments at <em>DineFlow.</em></h1><p>Explore our food, flavours, and the little details that make every visit special.</p></section>
+<section class="gallery-page section">
+  <div class="section-heading"><div><p class="eyebrow">DINEFLOW HIGHLIGHTS</p><h2>Good food. Beautiful moments.</h2><p class="subheading">A collection of flavours and experiences from our kitchen.</p></div></div>
+  <div class="gallery-grid">
+    {% for photo in gallery %}
+    <article class="gallery-card">
+      <img class="gallery-photo" src="{{ photo.url }}" alt="{{ photo.alt }}" loading="lazy">
+      <div class="gallery-photo-shade"></div>
+      <div class="gallery-art-caption"><span>DINEFLOW EXPERIENCE</span><h3>{{ photo.label }}</h3></div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+</main>
+{% endblock %}
